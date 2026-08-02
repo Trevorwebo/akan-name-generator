@@ -43,7 +43,7 @@ body {
   background: var(--bg);
   color: var(--cream);
   font-family: var(--font-body);
-  line-height: 1.5;
+  line-height: 1.6;
   position: relative;
   overflow-x: hidden;
 }
