@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akan name generator</title>
+  <meta name="description" content="Find the Akan day-name given by Ghana's Akan people, based on the day of the week you were born." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js"></script>
+</head>
+<body>
+
+  <div class="grain"></div>
+
+  <main class="page">
+
+    <!-- ===== Hero ===== -->
+    <header class="hero">
+      <p class="eyebrow">A Ghanaian naming tradition</p>
+      <h1 class="hero-title">Every day carries<br />a name.</h1>
+      <p class="hero-copy">
+        Among the Akan people of Ghana, a child's first name isn't chosen &mdash;
+        it's given by the calendar. Whatever day of the week you arrived,
+        that day already had a name waiting for you. Enter your birthdate below
+        to find yours.
+      </p>
+    </header>
+
+    <!-- ===== Form ===== -->
+    <section class="form-section">
+      <form id="birthForm" class="birth-form" novalidate>
+        <div class="field-group">
+          <span class="field-legend">Your birthdate</span>
+          <div class="date-fields">
+            <div class="field">
+              <label for="day">Day</label>
+              <input type="number" id="day" name="day" min="1" max="31" placeholder="DD" inputmode="numeric" required />
+            </div>
+            <div class="field">
+              <label for="month">Month</label>
+              <input type="number" id="month" name="month" min="1" max="12" placeholder="MM" inputmode="numeric" required />
+            </div>
+            <div class="field">
+              <label for="year">Year</label>
+              <input type="number" id="year" name="year" min="1900" max="2100" placeholder="YYYY" inputmode="numeric" required />
+            </div>
+          </div>
+        </div>
+
+        <fieldset class="field-group">
+          <legend class="field-legend">Your gender</legend>
+          <div class="gender-fields">
+            <label class="radio-pill">
+              <input type="radio" name="gender" value="male" required />
+              <span>Male</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="gender" value="female" required />
+              <span>Female</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="submit-btn">Find my day-name</button>
+      </form>
+    </section>
+
+    <!-- ===== Result ===== -->
+    <section id="resultSection" class="result-section" hidden>
+      <p class="result-eyebrow" id="resultDay">&nbsp;</p>
+      <h2 class="result-name" id="resultName">&nbsp;</h2>
+      <p class="result-copy" id="resultCopy">&nbsp;</p>
+      <button type="button" class="reset-btn" id="resetBtn">Try another date</button>
+    </section>
+
+    <footer class="footer">
+      <p>Built to celebrate the Akan naming tradition of Ghana.</p>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

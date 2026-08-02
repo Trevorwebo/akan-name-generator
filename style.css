@@ -1,0 +1,398 @@
+/* =========================================================
+   Tokens
+   ========================================================= */
+:root {
+  --bg: #1c1a16;
+  --surface: #262219;
+  --surface-raised: #302b20;
+  --gold: #c99a3a;
+  --gold-bright: #e0b64f;
+  --terracotta: #a8462e;
+  --green: #3e6b4f;
+  --cream: #f3e9d6;
+  --cream-dim: #c9bfa9;
+  --line: #46402f;
+
+  --font-display: "Fraunces", serif;
+  --font-body: "Work Sans", sans-serif;
+
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--cream);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* subtle woven-cloth texture over the dark background */
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(201, 154, 58, 0.035) 0px, rgba(201, 154, 58, 0.035) 1px, transparent 1px, transparent 14px),
+    repeating-linear-gradient(-45deg, rgba(168, 70, 46, 0.035) 0px, rgba(168, 70, 46, 0.035) 1px, transparent 1px, transparent 14px);
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 72px 24px 48px;
+}
+
+/* =========================================================
+   Hero
+   ========================================================= */
+.hero {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: var(--gold-bright);
+  margin: 0 0 18px;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  line-height: 1.08;
+  margin: 0 0 22px;
+  color: var(--cream);
+}
+
+.hero-copy {
+  font-size: 1.05rem;
+  color: var(--cream-dim);
+  max-width: 52ch;
+  margin: 0 auto;
+}
+
+/* =========================================================
+   Day wheel (signature element)
+   ========================================================= */
+.wheel-section {
+  display: flex;
+  justify-content: center;
+  margin: 8px 0 44px;
+}
+
+.day-wheel {
+  width: min(340px, 78vw);
+  height: auto;
+}
+
+.wheel-ring {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.wheel-segment {
+  fill: var(--surface);
+  stroke: var(--bg);
+  stroke-width: 3;
+  transition: fill 0.5s ease, opacity 0.5s ease;
+}
+
+.wheel-segment.is-active {
+  fill: var(--terracotta);
+}
+
+.wheel-day-label {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  fill: var(--cream-dim);
+  transition: fill 0.5s ease;
+}
+
+.wheel-segment.is-active + .wheel-day-label,
+.wheel-day-label.is-active {
+  fill: var(--cream);
+}
+
+.wheel-hub {
+  fill: var(--bg);
+  stroke: var(--gold);
+  stroke-width: 1.5;
+}
+
+.wheel-hub-label {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 20px;
+  text-anchor: middle;
+  fill: var(--cream-dim);
+}
+
+/* =========================================================
+   Form
+   ========================================================= */
+.form-section {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 32px clamp(20px, 5vw, 40px) 36px;
+}
+
+.birth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.field-group {
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.field-legend {
+  display: block;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  margin-bottom: 12px;
+  padding: 0;
+}
+
+.date-fields {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 0.78rem;
+  color: var(--cream-dim);
+}
+
+.field input[type="number"] {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 11px 12px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field input[type="number"]:focus-visible {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201, 154, 58, 0.25);
+}
+
+.field input.field-invalid {
+  border-color: var(--terracotta);
+}
+
+/* remove number spinners for a calmer look, keep keyboard entry */
+.field input[type="number"]::-webkit-outer-spin-button,
+.field input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.field input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.gender-fields {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.radio-pill {
+  position: relative;
+  cursor: pointer;
+}
+
+.radio-pill input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  cursor: pointer;
+}
+
+.radio-pill span {
+  display: inline-block;
+  padding: 10px 22px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.92rem;
+  color: var(--cream-dim);
+  background: var(--bg);
+  transition: all 0.18s ease;
+}
+
+.radio-pill input:checked + span {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--cream);
+}
+
+.radio-pill input:focus-visible + span {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.submit-btn {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--bg);
+  background: var(--gold);
+  border: none;
+  border-radius: 999px;
+  padding: 15px 24px;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.12s ease;
+}
+
+.submit-btn:hover {
+  background: var(--gold-bright);
+}
+
+.submit-btn:active {
+  transform: scale(0.98);
+}
+
+.submit-btn:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   Result
+   ========================================================= */
+.result-section {
+  text-align: center;
+  margin-top: 44px;
+  padding: 36px 24px;
+  border-radius: var(--radius);
+  background: var(--surface-raised);
+  border: 1px solid var(--gold);
+  animation: reveal 0.5s ease both;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.result-eyebrow {
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: var(--gold-bright);
+  margin: 0 0 10px;
+}
+
+.result-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 7vw, 3.4rem);
+  margin: 0 0 14px;
+  color: var(--cream);
+}
+
+.result-copy {
+  color: var(--cream-dim);
+  max-width: 46ch;
+  margin: 0 auto 24px;
+}
+
+.reset-btn {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--cream);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+.reset-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+}
+
+/* =========================================================
+   Footer
+   ========================================================= */
+.footer {
+  text-align: center;
+  margin-top: 56px;
+  font-size: 0.82rem;
+  color: var(--cream-dim);
+}
+
+/* =========================================================
+   Small screens
+   ========================================================= */
+@media (max-width: 480px) {
+  .date-fields {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+  }
+  .form-section {
+    padding: 26px 18px 30px;
+  }
+}
