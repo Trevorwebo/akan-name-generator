@@ -91,7 +91,7 @@ against the traditional Akan names table:
 
 ## Contact
 
-For questions or feedback, reach out at: your-email@example.com
+For questions or feedback, reach out at: webotrevor@icloud.com
 
 ## License & Copyright
 
