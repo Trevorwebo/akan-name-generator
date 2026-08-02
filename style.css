@@ -77,11 +77,13 @@ body {
 
 .eyebrow {
   font-weight: 600;
+  font-size: 200%;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   font-size: 0.72rem;
   color: var(--gold-bright);
   margin: 0 0 18px;
+  text-align: center;
 }
 
 .hero-title {
