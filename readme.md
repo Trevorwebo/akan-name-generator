@@ -23,7 +23,7 @@ Built with vanilla HTML, CSS and JavaScript — no frameworks or build tools req
 
 ## Author
 
-- Your Name Here — [GitHub profile link]
+Trevor Webo
 
 ## Setup Instructions
 
