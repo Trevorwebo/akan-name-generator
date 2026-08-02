@@ -1,5 +1,4 @@
-# Akan Day-Name Finder
-
+# Akan-name-generator
 Find the Akan day-name given by Ghana's Akan people, based on the day of the week you were born.
 
 ## Description
@@ -14,7 +13,7 @@ client-side web app that:
 - Looks up and displays the matching traditional Akan name, along with a short explanation.
 - Visualizes the result on an interactive "day wheel" showing all seven day-names.
 
-Built with vanilla HTML, CSS and JavaScript — no frameworks or build tools required.
+Built with HTML, CSS and JavaScript
 
 ## Live Site
 
@@ -34,10 +33,7 @@ Trevor Webo
    git clone https://github.com/<your-github-username>/akan-name-generator.git
    cd akan-name-generator
    ```
-2. Open `index.html` directly in your browser, **or** serve it with a local server, e.g.:
-   ```bash
-   npx serve .
-   ```
+2. Open `index.html` directly in your browser,
 3. Enter a birthdate and gender in the form and click **Find my day-name**.
 
 ### Deploy to GitHub Pages
@@ -92,9 +88,3 @@ against the traditional Akan names table:
 ## Contact
 
 For questions or feedback, reach out at: webotrevor@icloud.com
-
-## License & Copyright
-
-© 2026 Your Name. This project is released under the [MIT License](https://opensource.org/licenses/MIT).
-The Akan day-naming tradition itself belongs to the Akan people of Ghana and is described here
-for educational purposes.
