@@ -112,7 +112,7 @@ body {
 }
 
 .day-wheel {
-  width: min(340px, 78vw);
+  width: min(340px, 79vw);
   height: auto;
 }
 
