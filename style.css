@@ -97,7 +97,7 @@ body {
 
 .hero-copy {
   font-size: 1.07rem;
-  color: var(--cream-dim);
+  color: yellow;
   max-width: 52ch;
   margin: 0 auto;
 }
@@ -108,7 +108,7 @@ body {
 .wheel-section {
   display: flex;
   justify-content: center;
-  margin: 9px 0 44px;
+  margin: 10px 0 44px;
 }
 
 .day-wheel {
